@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Soul Resonance | 有趣的灵魂</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&family=Noto+Serif+SC:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <canvas id="soul-canvas"></canvas>
+    <div id="galaxy-labels-layer"></div>
+    <div class="noise-overlay"></div>
+    <div id="soul-tooltip" class="soul-tooltip"></div>
+
+    <!-- Echo Panel -->
+    <aside id="echo-panel" class="echo-panel">
+        <div class="echo-header">
+            <span>SOUL ECHO REPLAY</span>
+            <span class="close-echo" id="close-echo">×</span>
+        </div>
+        <div class="echo-content">
+            <div class="echo-video-mock">
+                <canvas id="echo-canvas"></canvas>
+            </div>
+            <div class="echo-text-area">
+                <h3 id="echo-text">"..."</h3>
+                <div id="echo-ai-content" class="echo-ai-content"></div>
+                <div class="echo-meta">
+                    <span class="echo-date">2025.11.25</span> · <span class="echo-freq">432Hz</span>
+                </div>
+            </div>
+            <div class="echo-social">
+                <div class="social-actions">
+                    <button class="social-btn"><span class="icon">✦</span><span class="label">Resonate</span></button>
+                    <button class="social-btn"><span class="icon">≈</span><span class="label">Whisper</span></button>
+                </div>
+            </div>
+        </div>
+    </aside>
+
+    <main class="container">
+        <!-- Header Refactored -->
+        <header class="header">
+            <div class="logo-container">
+                <!-- 主标题：大号衬线体 -->
+                <div class="logo-main">SPARKING<br><span class="logo-highlight">SOUL</span></div>
+                <!-- 副信息：用户编号 & 经纬度 -->
+                <div class="logo-meta">
+                    <span>灵感与情绪的共鸣宇宙</span>
+                    <span>ID: SOUL-00001</span>
+                </div>
+            </div>
+            
+            <div class="header-right">
+                <div class="chapter">CHAPTER 01: THE ENCOUNTER</div>
+                <!-- 动态声波 -->
+                <div class="audio-wave-nav">
+                    <canvas id="header-wave-canvas"></canvas>
+                </div>
+            </div>
+        </header>
+
+        <section class="interaction-zone">
+            <!-- Input Stage -->
+            <div id="input-stage" class="stage active">
+                <div class="prompt-text">
+                    <h2>此时此刻，你在想什么？</h2>
+                    <p>每个人都拥有一个有趣的灵魂，在此刻的宇宙寻找回声...</p>
+                </div>
+                <div class="input-wrapper">
+                    <textarea id="user-input" placeholder="开始，让思绪发光...&#10;例如：雪融化后是春天啊"></textarea>
+                    <div class="input-border"></div>
+                </div>
+                <button id="resonate-btn" class="ghost-btn">
+                    <span class="btn-text">开始共鸣</span>
+                    <span class="btn-line"></span>
+                </button>
+            </div>
+
+            <!-- Loading Stage -->
+            <div id="loading-stage" class="stage">
+                <div class="loader-text">正在寻找同频信号...</div>
+                <div class="frequency-line"></div>
+                <div class="status-log"><p>Analysis: <span id="log-text">Parsing emotions...</span></p></div>
+            </div>
+
+            <!-- Result Stage -->
+            <div id="result-stage" class="stage">
+                <div class="content-layout">
+                    <div class="dialogue-box"><div class="dialogue-content" id="dialogue-output"></div></div>
+                    <div class="media-player">
+                        <div class="video-placeholder">
+                            <canvas id="particle-video-canvas"></canvas>
+                            <div class="play-icon" id="particle-play-btn">▶</div>
+                        </div>
+                        <div class="audio-controls">
+                            <span class="time">00:15 / 00:45</span>
+                            <canvas id="waveform-canvas" style="width: 100px; height: 30px;"></canvas>
+                        </div>
+                    </div>
+                </div>
+                <div class="action-bar">
+                    <button id="save-soul-btn" class="ghost-btn primary"><span class="btn-text">储存灵感 · 化为星尘</span></button>
+                    <button id="retry-btn" class="text-btn">重新生成</button>
+                </div>
+            </div>
+
+            <!-- Galaxy View UI -->
+            <div id="galaxy-view-ui">
+                <div class="explore-list">
+                    <div class="list-title">探索宇宙</div>
+                    <ul class="soul-list" id="other-galaxy-list"></ul>
+                </div>
+                <div class="user-galaxy-info" id="my-galaxy-info">
+                    <div class="galaxy-id">MY SOUL GALAXY</div>
+                    <div class="custom-galaxy-name">49°51'28.7"N 20°49'38.1"E</div>
+                    <div class="galaxy-level">00</div>
+                    <button id="back-to-input-btn" class="ghost-btn small"><span class="btn-text">+ 点亮灵感</span></button>
+                </div>
+                <div class="other-galaxy-info" id="other-galaxy-welcome">
+                    <div class="galaxy-id welcome-text">WELCOME TO <span id="welcome-soul-id">SOUL-XXXX</span></div>
+                    <div id="welcome-galaxy-coords" class="custom-galaxy-name" style="margin-top: 5px;">--°--'--.--"N --°--'--.--"E</div>
+                </div>
+                <button id="back-to-my-planet-btn" class="ghost-btn small back-to-my-planet"><span class="btn-text">← 回到我的星球</span></button>
+            </div>
+        </section>
+
+        <footer class="footer">
+            <div class="coords">SCROLL TO EXPLORE</div>
+        </footer>
+    </main>
+    <script src="script.js"></script>
+</body>
+</html>
